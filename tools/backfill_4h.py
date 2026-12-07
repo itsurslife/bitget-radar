@@ -22,7 +22,8 @@ K 線歷史回補  v1.1 — 用 endTime 分頁往回抓，盡量把歸檔往前�
 import sys, os, csv, json, time, urllib.request
 
 BASE = "https://api.bitget.com/api/v2/mix/market/history-candles"
-STEP = {"15m": 900_000, "1H": 3_600_000, "4H": 14_400_000, "1D": 86_400_000}
+STEP = {"5m": 300_000, "15m": 900_000, "1H": 3_600_000, "4H": 14_400_000,
+        "1D": 86_400_000}
 SETTLE_MS = 12 * 60 * 1000
 
 

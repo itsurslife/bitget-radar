@@ -23,7 +23,7 @@ K 線歸檔器  v1.0 — 讓歷史累積，而不是跟著滾動窗被丟掉。
 """
 import sys, os, csv, json, time
 
-STEP = {"15m": 900_000, "1H": 3_600_000, "4H": 14_400_000,
+STEP = {"5m": 300_000, "15m": 900_000, "1H": 3_600_000, "4H": 14_400_000,
         "1D": 86_400_000, "1W": 604_800_000}
 DEFAULT = [f"{s}_{g}" for s in ("BTCUSDT", "ETHUSDT", "CLUSDT", "NATGASUSDT", "MUUSDT")
            for g in ("1D", "4H", "1H", "15m")]
