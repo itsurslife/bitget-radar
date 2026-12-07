@@ -35,15 +35,34 @@ def load15(adir, sym):
 
 
 def norm(a):
-    """Worker 的 alert 記錄 → 統一欄位。"""
+    """Worker 的 alert 記錄 → 統一欄位。
+
+    ★ 進場時間一律用 receivedAt，不是 signalTime。
+      Pine 的 alert 用 str.format_time(time, ...)，而 `time` 是該根 K 的**開盤**時間；
+      alert.freq_once_per_bar_close 卻是在那根**收盤**才觸發，payload 的 price 也是收盤價。
+      所以 signalTime 比真正的進場時刻早整整一根 K —— 15m 圖早 15 分鐘、4H 圖早 4 小時。
+      用它當進場時間，等於拿「還沒發生的價格」在一根 K 之前進場。
+      receivedAt 是 Worker 收到的時刻（≈ K 棒收盤），才是可成交的時間點。
+      順便用 receivedAt − signalTime 推回該 alert 掛在哪個圖表週期。
+    """
     sym = (a.get("ticker") or "").replace(".P", "").replace("BITGET:", "").replace("OKX:", "")
     try:
-        when = dt.datetime.fromisoformat((a.get("signalTime") or "").replace("Z", "+00:00"))
+        when = dt.datetime.fromisoformat(a["receivedAt"].replace("Z", "+00:00"))
     except Exception:
-        try:
-            when = dt.datetime.fromisoformat(a["receivedAt"].replace("Z", "+00:00"))
-        except Exception:
-            return None
+        return None
+    tf = None
+    try:
+        sigt = dt.datetime.fromisoformat((a.get("signalTime") or "").replace("Z", "+00:00"))
+        gap = (when - sigt).total_seconds() / 60
+        for lo, hi, lab in ((10, 25, "15m"), (25, 40, "30m"), (55, 70, "1H"),
+                            (235, 250, "4H"), (1430, 1460, "1D")):
+            if lo <= gap <= hi:
+                tf = lab
+                break
+        if tf is None:
+            tf = f"{gap:.0f}min"
+    except Exception:
+        pass
     t = when.astimezone(TZ8).strftime("%Y-%m-%d %H:%M")
     e, s = a.get("price"), a.get("stop")
     if not (isinstance(e, (int, float)) and isinstance(s, (int, float)) and e > 0 and s > 0):
@@ -51,7 +70,7 @@ def norm(a):
     g = a.get("target")
     if not (isinstance(g, (int, float)) and g > 0):
         g = None
-    return {"key": a.get("key"), "t": t, "sym": sym,
+    return {"key": a.get("key"), "t": t, "sym": sym, "tf": tf,
             "dir": "做多" if a.get("action") == "buy" else "做空",
             "strategy": a.get("strategy", ""), "e": float(e), "s": float(s),
             "g": float(g) if g else None, "out": "—", "R": None}
@@ -145,6 +164,7 @@ def main():
         days = len({r["t"][:10] for r in led})
         lines += [f"- 涵蓋 {days} 天，平均每天 {len(led)/max(days,1):.1f} 筆", ""]
         for name, key in (("策略層", lambda x: x["strategy"]),
+                          ("圖表週期", lambda x: x.get("tf") or "未知"),
                           ("標的", lambda x: x["sym"]),
                           ("方向", lambda x: x["dir"])):
             g = collections.defaultdict(list)
