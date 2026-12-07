@@ -1,0 +1,60 @@
+name: 紙上前向測試結算
+
+# 每天把 Worker 累積的訊號拉下來，用 15m 歸檔結算，寫進 data 分支的 paper/。
+# 需要一個 repo secret：WEBHOOK_SECRET（就是 Worker 裡那個，不用新建金鑰）
+#   Settings → Secrets and variables → Actions → New repository secret
+
+on:
+  schedule:
+    - cron: "41 1 * * *"      # UTC 01:41 = UTC+8 09:41，等鏡像抓完當天的 15m
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: 取出 data 分支
+        run: |
+          git clone --depth 1 --branch data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+
+      - name: 從 Worker 拉訊號
+        env:
+          SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          if [ -z "$SECRET" ]; then
+            echo "::error::沒有設 WEBHOOK_SECRET，無法拉訊號"; exit 1
+          fi
+          curl -sS --get \
+            --data-urlencode "secret=$SECRET" \
+            --data-urlencode "limit=20000" \
+            "https://tradingview-webhook.itsurslife.workers.dev/alerts" \
+            -o alerts.json
+          python3 -c "import json;d=json.load(open('alerts.json'));print('拉到',d.get('count'),'筆')"
+
+      - name: 結算
+        run: |
+          python3 src/tools/paper_settle.py alerts.json data/archive data/paper --cost 0.0012
+          cat data/paper/summary.md
+
+      - name: 提交
+        run: |
+          cd data
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add -A paper
+          if git diff --cached --quiet; then echo "沒有變化"; exit 0; fi
+          git commit -q -m "paper settle $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin data
