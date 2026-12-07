@@ -70,10 +70,46 @@ def norm(a):
     g = a.get("target")
     if not (isinstance(g, (int, float)) and g > 0):
         g = None
-    return {"key": a.get("key"), "t": t, "sym": sym, "tf": tf,
+    return {"key": a.get("key"), "t": t, "sig": a.get("signalTime"), "sym": sym, "tf": tf,
             "dir": "做多" if a.get("action") == "buy" else "做空",
             "strategy": a.get("strategy", ""), "e": float(e), "s": float(s),
             "g": float(g) if g else None, "out": "—", "R": None}
+
+
+def mark_dups(led):
+    """標記重複訊號，不刪除。
+
+    同一根 K（signalTime）、同標的、同方向、同策略層、同止損 ＝ 同一個訊號。
+    實測 2026-11/12 的 KV 有 10 組這種重複，成因是 TradingView 上同一支指標
+    掛了新舊兩個 alert（舊版不帶 target）。兩個都進 KV，統計就把同一筆算兩次。
+
+    作法刻意是「標記」而不是「丟掉」：
+    - 紀錄簿保留全部，隨時可以稽核是誰跟誰重複；
+    - 只有統計把 dup 排除；
+    - 留下的那一筆取**有 target 的**（新版 alert），因為它才是現行 Pine 的行為。
+      都有或都沒有 target 時，取 key 排序最小的那一筆，確保每次執行結果一樣。
+
+    回傳 (重複組數, 被標記的筆數)。
+    """
+    groups = collections.defaultdict(list)
+    for r in led:
+        # 舊紀錄沒有 sig 欄位，退回用 t（同一分鐘收到）當分組依據
+        groups[(r.get("sig") or r["t"], r["sym"], r["dir"],
+                r["strategy"], round(r["s"], 10))].append(r)
+    ngroup = nmark = 0
+    for rows in groups.values():
+        for r in rows:
+            r["dup"] = False
+        if len(rows) < 2:
+            continue
+        ngroup += 1
+        keep = sorted(rows, key=lambda r: (r["g"] is None, str(r.get("key") or "")))[0]
+        for r in rows:
+            if r is not keep:
+                r["dup"] = True
+                r["dup_of"] = keep.get("key")
+                nmark += 1
+    return ngroup, nmark
 
 
 def settle(r, bars, cost_pct):
@@ -146,23 +182,32 @@ def main():
             r["out"], r["R"] = res
             done += 1
 
+    ngroup, nmark = mark_dups(led)
+
     led.sort(key=lambda r: (r["t"], r["sym"]))
     json.dump(led, open(lpath, "w"), ensure_ascii=False, indent=1)
     print(f"新增 {added} 筆、本次結算 {done} 筆、紀錄簿共 {len(led)} 筆", file=sys.stderr)
+    print(f"去重：{ngroup} 組重複、標記 {nmark} 筆，統計採用 {len(led)-nmark} 筆",
+          file=sys.stderr)
 
-    cl = [r for r in led if r["R"] is not None]
+    cl = [r for r in led if r["R"] is not None and not r.get("dup")]
+    uniq = [r for r in led if not r.get("dup")]
     lines = ["# 紙上前向測試", "",
              f"更新：{dt.datetime.now(TZ8):%Y-%m-%d %H:%M} UTC+8",
              f"成本：來回 {cost*100:.2f}%　持有上限：{HOLD} 根 15m（24 小時）", "",
-             f"- 累積訊號 **{len(led)}** 筆，已結算 **{len(cl)}** 筆，"
-             f"在途 {len(led)-len(cl)} 筆"]
+             f"- 累積訊號 **{len(uniq)}** 筆，已結算 **{len(cl)}** 筆，"
+             f"在途 {len(uniq)-len(cl)} 筆"]
+    if nmark:
+        lines += [f"- 另有 {nmark} 筆重複訊號（{ngroup} 組）已標記排除，"
+                  "成因是同一支指標掛了新舊兩個 TradingView alert；"
+                  "紀錄簿仍保留，欄位 `dup`"]
     if cl:
         R = [r["R"] for r in cl]
         w = sum(1 for x in R if x > 0)
         lines += [f"- 勝率 **{w/len(R)*100:.1f}%**　累積 **{sum(R):+.1f}R**　"
                   f"平均 **{sum(R)/len(R):+.3f}R**"]
-        days = len({r["t"][:10] for r in led})
-        lines += [f"- 涵蓋 {days} 天，平均每天 {len(led)/max(days,1):.1f} 筆", ""]
+        days = len({r["t"][:10] for r in uniq})
+        lines += [f"- 涵蓋 {days} 天，平均每天 {len(uniq)/max(days,1):.1f} 筆", ""]
         for name, key in (("策略層", lambda x: x["strategy"]),
                           ("圖表週期", lambda x: x.get("tf") or "未知"),
                           ("標的", lambda x: x["sym"]),
