@@ -1,0 +1,46 @@
+{
+ "BTCUSDT_1D": {
+  "chain_breaks": 0,
+  "first": 1756742400000,
+  "gaps": 0,
+  "last": 1796486400000,
+  "misaligned": 0,
+  "ok": true,
+  "提交數": 42,
+  "根數": 461,
+  "被較晚提交修正過的觀測": 0
+ },
+ "BTCUSDT_4H": {
+  "chain_breaks": 0,
+  "first": 1787875200000,
+  "gaps": 0,
+  "last": 1796630400000,
+  "misaligned": 0,
+  "ok": true,
+  "提交數": 415,
+  "根數": 609,
+  "被較晚提交修正過的觀測": 214
+ },
+ "ETHUSDT_1D": {
+  "chain_breaks": 0,
+  "first": 1756742400000,
+  "gaps": 0,
+  "last": 1796486400000,
+  "misaligned": 0,
+  "ok": true,
+  "提交數": 42,
+  "根數": 461,
+  "被較晚提交修正過的觀測": 0
+ },
+ "ETHUSDT_4H": {
+  "chain_breaks": 0,
+  "first": 1787875200000,
+  "gaps": 0,
+  "last": 1796630400000,
+  "misaligned": 0,
+  "ok": true,
+  "提交數": 415,
+  "根數": 609,
+  "被較晚提交修正過的觀測": 214
+ }
+}
