@@ -22,12 +22,18 @@ Bitget K 線抓取器 — 給排程讀的資料源  v1.1.0
 import sys, os, json, time, urllib.request, urllib.error
 
 BASE = "https://api.bitget.com/api/v2/mix/market/history-candles"
-STEP = {"4H": 14_400_000, "1D": 86_400_000, "1W": 604_800_000}
+STEP = {"15m": 900_000, "1H": 3_600_000, "4H": 14_400_000,
+        "1D": 86_400_000, "1W": 604_800_000}
 # 新鮮度：最後一根「已收盤」K 的開盤時間距現在的上限
-FRESH = {"4H": 2 * 14_400_000, "1D": 2 * 86_400_000, "1W": 2 * 604_800_000}
+FRESH = {"15m": 2 * 900_000, "1H": 2 * 3_600_000, "4H": 2 * 14_400_000,
+         "1D": 2 * 86_400_000, "1W": 2 * 604_800_000}
 
 CORE = ["BTCUSDT", "ETHUSDT", "CLUSDT", "NATGASUSDT", "MUUSDT"]
-CORE_NEED = {"1D": 420, "4H": 360}  # 日線 EMA200+斜率要 260；多抓留餘裕
+# 日線 EMA200+斜率要 260；多抓留餘裕。
+# 1H/15m 是 2026-12-07 加的：日內研究需要，而鏡像原本只有 1D/4H。
+# 滾動檔只要夠當下算指標就好（1H 600 根≈25 天、15m 600 根≈6 天），
+# 長歷史交給 archive_candles.py 累積與 backfill_candles.py 深挖。
+CORE_NEED = {"1D": 420, "4H": 360, "1H": 600, "15m": 600}
 WATCH = ["LTCUSDT", "LDOUSDT", "SUIUSDT", "AVAXUSDT", "DOTUSDT", "ATOMUSDT", "NEARUSDT", "APTUSDT",
          "ARBUSDT", "OPUSDT", "FILUSDT", "INJUSDT", "AAVEUSDT", "UNIUSDT", "CRVUSDT", "SEIUSDT"]
 WATCH_NEED = {"1W": 80}
@@ -126,7 +132,7 @@ def main():
         status = {}
     status.setdefault("files", {})
     if mode == "core":
-        jobs = [(s, g, CORE_NEED[g]) for s in CORE for g in ("1D", "4H")]
+        jobs = [(s, g, CORE_NEED[g]) for s in CORE for g in CORE_NEED]
     elif mode == "alts":
         jobs = [(s, g, ALT_NEED[g]) for s in ALT for g in ("1D", "4H")]
     else:

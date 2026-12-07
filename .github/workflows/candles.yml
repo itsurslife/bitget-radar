@@ -63,6 +63,11 @@ jobs:
             echo "alts 資料落後，順便補抓"; python3 src/tools/fetch_candles.py alts data || true
           fi
 
+      - name: 歸檔 — 讓 4H/1D 歷史累積，不隨滾動窗被丟掉
+        # 純增量：只寫 data/archive/，不碰滾動檔，所以這步壞掉也不影響
+        # check_fresh.py 或每日排程。|| true 是刻意的，歸檔永遠不該擋住鏡像。
+        run: python3 src/tools/archive_candles.py data || true
+
       - name: 提交到 data 分支
         run: |
           cd data

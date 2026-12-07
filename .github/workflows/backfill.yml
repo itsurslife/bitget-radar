@@ -1,0 +1,76 @@
+name: 4H 歷史回補（手動）
+
+# 只手動觸發。兩個來源：
+#  1) reconstruct_from_git —— 把 data 分支 git 歷史裡的所有快照聯集起來，不呼叫 API。
+#  2) backfill_4h —— 用 Bitget history-candles 的 endTime 往回翻頁，能補多少算多少。
+# Claude 的排程容器出口白名單不一定含 api.bitget.com（2026-12-07 實測 403），
+# 所以回補固定在 Actions 跑。
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "往回翻頁上限（每頁 200 根 4H ≈ 33 天）"
+        default: "200"
+      sym:
+        description: "標的，逗號分隔"
+        default: "BTCUSDT,ETHUSDT,CLUSDT,NATGASUSDT,MUUSDT"
+      gran:
+        description: "週期，逗號分隔（15m,1H,4H,1D）"
+        default: "4H,1H,15m"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300   # 15m 深挖要翻上百頁
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: 取出 data 分支（要完整歷史，不能 --depth 1）
+        run: |
+          git clone --branch data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+
+      - name: 先從 git 歷史聯集重建（不呼叫 API）
+        run: |
+          mkdir -p data/archive
+          python3 src/tools/reconstruct_from_git.py data data/archive
+
+      - name: 再用 Bitget 往回補
+        run: |
+          IFS=',' read -ra GRANS <<< "${{ inputs.gran }}"
+          for g in "${GRANS[@]}"; do
+            echo "::group::回補 $g"
+            python3 src/tools/backfill_4h.py data/archive \
+              --sym "${{ inputs.sym }}" --gran "$g" --pages "${{ inputs.pages }}" || true
+            echo "::endgroup::"
+          done
+          # 日線另外補一次，它的 limit 行為與分鐘級不同
+          python3 src/tools/backfill_4h.py data/archive \
+            --sym "${{ inputs.sym }}" --gran 1D --pages "${{ inputs.pages }}" || true
+
+      - name: 回報深度
+        run: |
+          for f in data/archive/*.csv; do
+            [ -f "$f" ] || continue
+            echo "$f: $(wc -l < "$f") 根  首 $(head -1 "$f" | cut -d, -f1)  末 $(tail -1 "$f" | cut -d, -f1)"
+          done
+          cat data/archive/backfill_report.json || true
+
+      - name: 提交
+        run: |
+          cd data
+          git config user.name "candle-bot"
+          git config user.email "candle-bot@users.noreply.github.com"
+          git add -A archive
+          if git diff --cached --quiet; then echo "沒有變化"; exit 0; fi
+          git commit -q -m "archive backfill $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin data
