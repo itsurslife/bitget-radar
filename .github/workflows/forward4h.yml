@@ -1,0 +1,62 @@
+name: 4H 配置前向測試
+
+# 每天跑一次。從 data 分支的 1H 歸檔用**回測同一支函式**產生訊號，
+# 不經過 Pine / alert / KV —— 因為那條路每一段都出過錯，而且回測與產訊號
+# 不是同一份程式。這支直接 import choch_fvg_test.py，訊號定義只有一份。
+#
+# 設定已凍結在 paper_forward.py 的 CFG。改它就違反預先登記。
+
+on:
+  schedule:
+    - cron: "41 1 * * *"      # 每天 01:41 UTC ＝ 台北 09:41
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forward4h
+  cancel-in-progress: false
+
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: 取出 data 分支
+        run: |
+          git clone --depth 1 --branch data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+
+      - name: 確認 1H 歸檔在且夠深
+        run: |
+          ok=1
+          for s in BTCUSDT ETHUSDT; do
+            f="data/archive/${s}_1H.csv"
+            if [ ! -f "$f" ]; then echo "缺 $f"; ok=0; continue; fi
+            n=$(wc -l < "$f")
+            echo "$s 1H: $n 根"
+            [ "$n" -lt 300 ] && { echo "  太淺"; ok=0; }
+          done
+          [ "$ok" -eq 1 ] || { echo "歸檔不足，中止"; exit 1; }
+
+      - name: 前向測試
+        run: |
+          mkdir -p data/forward4h
+          python3 src/tools/paper_forward.py data/archive data/forward4h
+          echo "----- summary.md -----"
+          cat data/forward4h/summary.md
+
+      - name: 提交
+        run: |
+          cd data
+          git config user.name "forward-bot"
+          git config user.email "forward-bot@users.noreply.github.com"
+          git add -A forward4h
+          if git diff --cached --quiet; then echo "沒有變化"; exit 0; fi
+          git commit -q -m "forward4h $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin data

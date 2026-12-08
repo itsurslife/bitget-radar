@@ -94,6 +94,39 @@ Curtis 的圖畫的是 **5 分鐘**。這支跑的是 **15 分鐘** —— 因�
 
 **對照組（同樣三組，照跑）** ①反轉HTF ②安慰劑FVG ③無濾網
 
+====================  第三輪預先登記（2026-12-07，5m 跑完之後）  ====================
+
+**前兩輪的結果（已完成，不可改寫）**
+15m 1H+4H：−0.058R、0.20 筆/天、毛R +0.074。
+15m 只要1H：−0.118R、0.82 筆/天、毛R +0.024。
+5m 只要1H：−0.192R、3.05 筆/天、毛R +0.032。筆數到了，淨值更差。
+已證實（5m，n≈2000）：濾網 vs 不濾 +0.056R p=0.013；真FVG vs 安慰劑 +0.099R p=0.0065。
+→ 結構帶資訊是確定的。問題是毛R 遠小於 c＝手續費/停損距離。
+
+**第三輪要測什麼**
+把小週期拉到 **1H**，大週期整組往上搬一級變成 **4H + 1D**。
+理由不是「換個參數再試一次」，是前兩輪量出來的一條確定關係：
+  淨R =(毛R − c)/(1+c)，c = 成本/停損距離，而停損距離隨週期放大。
+1H 的停損距離約 2%，c≈0.06，若毛R 維持 +0.074 就會翻正。
+**這是在驗證一個有數量預測的假設，不是在掃參數。**
+
+**事前寫下的數量預測（成敗以此為準）**
+  停損距離（B 擺動點）落在 1.8%–2.4%
+  毛R（零成本）落在 +0.03 ～ +0.09
+  淨R 落在 −0.02 ～ +0.05
+  頻率約 0.03–0.08 筆/天
+實測落在區間外，就是我的模型錯了，要說清楚錯在哪，不是事後改區間。
+
+**固定不動**：FVG 定義、PIV=2、WINDOW=10 根、CHoCH 定義、成本 0.12%、
+  同根兩邊算停損、不重疊、停損三選項、RR 五選項、IS/OOS 切在 2026-03-31。
+  持有上限沿用「12 小時」＝ 1H 的 12 根。**另外會報「時間出場佔比」**，
+  因為 12 根對 1H 可能太緊；若佔比過高會另跑一個 48 根的探索組，並明確標為探索。
+
+**判準**：與前兩輪完全相同，平均R>0 且筆數≥200 才進樣本外。不放寬。
+  ⚠ 1H 資料回到 2022-12-27（4 年），樣本內天數比前兩輪長，但 **MIN_TRADES 仍是 200**。
+
+**對照組**：①反轉HTF ②安慰劑FVG ③無濾網，照跑。
+
 ============================================================================
 
 用法：
@@ -105,10 +138,20 @@ import sys, os, csv, json, statistics
 import datetime as dt
 
 TZ8 = dt.timezone(dt.timedelta(hours=8))
-H1, H4 = 3_600_000, 14_400_000
-COST = 0.0012
+H1, H4, D1 = 3_600_000, 14_400_000, 86_400_000
+D1_OFF = 0             # ★ 修正：日線以 UTC 00:00 開盤（＝ Curtis 圖上的 UTC+8 08:00）
+                       #   先前誤用 57_600_000（UTC+8 00:00），與實際盤面差 8 小時。
+COST = 0.0012           # 舊：來回一律 taker。保留給回歸比對。
+TAKER = 0.0006          # Bitget USDT-M 合約基準 taker
+MAKER = 0.0002          # Bitget USDT-M 合約基準 maker
+FEE_MULT = 1.0          # 手續費折扣倍率。8 折 → 0.8
+USE_SPLIT = False       # True 才啟用「止盈走 maker、止損走 taker」的分離成本
 HOLD_HOURS = 12        # 持有上限以「小時」固定，換週期時自動換算根數
-LTF_STEP = {"5m": 300_000, "15m": 900_000}
+LTF_STEP = {"5m": 300_000, "15m": 900_000, "1H": 3_600_000}
+# 大週期永遠是小週期往上兩級。5m/15m → 1H+4H；1H → 4H+1D。
+HTF_PAIR = {"5m": (("1H", H1, 0), ("4H", H4, 0)),
+            "15m": (("1H", H1, 0), ("4H", H4, 0)),
+            "1H": (("4H", H4, 0), ("1D", D1, D1_OFF))}
 WINDOW = 10            # FVG 與 CHoCH 的最大間隔
 PIV = 2                # 擺動點左右各 2 根
 ATR_K = 1.5
@@ -142,7 +185,7 @@ def atr14(R, n=14):
     return out
 
 
-def htf_state(R, step):
+def htf_state(R, step, off=0):
     """對每根 15m，算出成形中那根 HTF 的 開盤/至今最高/至今最低，與前一根已收盤的 高/低。
 
     只用到當下為止的資訊 —— 不重繪。
@@ -153,7 +196,7 @@ def htf_state(R, step):
     cur = None; co = ch = cl = None
     prev_h = prev_l = None
     for i, r in enumerate(R):
-        b = (r[0] // step) * step
+        b = ((r[0] - off) // step) * step + off
         if b != cur:
             if cur is not None:
                 prev_h, prev_l = ch, cl        # 上一根已收盤
@@ -280,7 +323,16 @@ def run(R, pre, stop_kind, rr, lo_ms, hi_ms, control="none", htf_req="both", hol
             continue
         short, e, s, risk = took
         g = e - rr * risk if short else e + rr * risk
-        cost = e * COST
+        if USE_SPLIT:
+            # 止損／時間出場＝市價出場（taker 進 + taker 出）
+            # 止盈＝限價單成交（taker 進 + maker 出）
+            cost_stop = e * (TAKER + TAKER) * FEE_MULT
+            cost_win = e * (TAKER + MAKER) * FEE_MULT
+        else:
+            cost_stop = cost_win = e * COST
+        # R 以「被停損會賠掉多少」為單位，所以停損恆為 −1.00R
+        unit = risk + cost_stop
+        cost = cost_stop
         out, Rv, nb = "時間出場", None, 0
         for k in range(i + 1, min(i + 1 + hold, len(R))):
             b = R[k]
@@ -291,12 +343,12 @@ def run(R, pre, stop_kind, rr, lo_ms, hi_ms, control="none", htf_req="both", hol
                 out, Rv = "停損", -1.0
                 break
             if hit_g:
-                out, Rv = "觸及止盈", (rr * risk - cost) / (risk + cost)
+                out, Rv = "觸及止盈", (rr * risk - cost_win) / unit
                 break
         if Rv is None:
             k = min(i + hold, len(R) - 1)
             c = R[k][4]; nb = k - i
-            Rv = (((e - c) if short else (c - e)) - cost) / (risk + cost)
+            Rv = (((e - c) if short else (c - e)) - cost_stop) / unit
         trades.append({"ts": r[0], "dir": "做空" if short else "做多",
                        "e": e, "s": s, "g": g, "out": out,
                        "R": round(Rv, 4), "bars": nb,
@@ -305,10 +357,11 @@ def run(R, pre, stop_kind, rr, lo_ms, hi_ms, control="none", htf_req="both", hol
     return trades
 
 
-def prep(R):
+def prep(R, ltf="15m"):
     A = atr14(R)
-    h1 = htf_state(R, H1)
-    h4 = htf_state(R, H4)
+    (n1, s1, o1), (n2, s2, o2) = HTF_PAIR[ltf]
+    h1 = htf_state(R, s1, o1)          # 低階大週期（5m/15m→1H；1H→4H）
+    h4 = htf_state(R, s2, o2)          # 高階大週期（5m/15m→4H；1H→1D）
     lastlow, lasthigh = pivots(R)
     bear, bull = fvgs(R)
     return (A, *h1, *h4, lastlow, lasthigh, bear, bull)
@@ -324,7 +377,8 @@ def summarize(allt, days, rr):
             "sum": sum(Rv), "mean": mean, "se": se,
             "t": mean / se if se else 0.0,
             "stop_pct": statistics.median([t["stop_pct"] for t in allt]),
-            "bars": statistics.median([t["bars"] for t in allt])}
+            "bars": statistics.median([t["bars"] for t in allt]),
+            "timeout": sum(1 for t in allt if t["out"] == "時間出場") / len(allt)}
 
 
 def main():
@@ -338,14 +392,16 @@ def main():
     outp = opt("--out", "")
     htf_req = opt("--htf", "both")
     globals()["COST"] = float(opt("--cost", str(COST)))
+    globals()["FEE_MULT"] = float(opt("--feemult", "1.0"))
+    globals()["USE_SPLIT"] = "--split" in args
     ltf = opt("--ltf", "15m")
-    hold = HOLD_HOURS * 3_600_000 // LTF_STEP[ltf]
+    hold = int(opt("--hold", HOLD_HOURS * 3_600_000 // LTF_STEP[ltf]))
 
     data = {}
     for s in SYMS:
         R = load15(adir, s, ltf)
-        data[s] = (R, prep(R))
-        print(f"{s}: 15m {len(R)} 根 "
+        data[s] = (R, prep(R, ltf))
+        print(f"{s}: {ltf} {len(R)} 根 "
               f"{dt.datetime.fromtimestamp(R[0][0]/1000,TZ8):%Y-%m-%d} → "
               f"{dt.datetime.fromtimestamp(R[-1][0]/1000,TZ8):%Y-%m-%d}", file=sys.stderr)
 
@@ -364,12 +420,18 @@ def main():
     ctl = {"none": "主測", "revhtf": "對照①反轉HTF",
            "placebo": "對照②安慰劑FVG", "nofilter": "對照③無濾網"}[control]
     print(f"\n{'='*86}")
-    htf_label = {"both": "1H+4H 都要", "1H": "只要 1H", "4H": "只要 4H"}[htf_req]
-    print(f"{label}　{days:.0f} 天　{ctl}　小週期 {ltf}　成本 {COST*100:.2f}% 來回　"
-          f"持有上限 {hold} 根（{HOLD_HOURS}h）　{htf_label}")
+    (n1, _, _), (n2, _, _) = HTF_PAIR[ltf]
+    htf_label = {"both": f"{n1}+{n2} 都要", "1H": f"只要 {n1}", "4H": f"只要 {n2}"}[htf_req]
+    hrs = hold * LTF_STEP[ltf] / 3_600_000
+    if USE_SPLIT:
+        cl_ = f"止盈{(TAKER+MAKER)*FEE_MULT*100:.3f}%／止損{(TAKER+TAKER)*FEE_MULT*100:.3f}%"
+    else:
+        cl_ = f"{COST*100:.3f}% 來回"
+    print(f"{label}　{days:.0f} 天　{ctl}　小週期 {ltf}　成本 {cl_}　"
+          f"持有上限 {hold} 根（{hrs:.0f}h）　{htf_label}")
     print('='*86)
     print(f"{'停損':>12}{'RR':>6}{'筆數':>7}{'筆/天':>7}{'勝率':>7}{'累積R':>9}"
-          f"{'平均R':>9}{'t值':>7}{'停損%':>8}{'中位根數':>9}{'合格':>6}")
+          f"{'平均R':>9}{'t值':>7}{'停損%':>8}{'中位根數':>9}{'時間出場':>9}{'合格':>6}")
 
     res = {}
     for sk, rr in cells:
@@ -386,9 +448,16 @@ def main():
         print(f"{sk:>12}{rr:>6.1f}{st['n']:>7}{st['per_day']:>7.2f}"
               f"{st['wr']*100:>6.0f}%{st['sum']:>+9.1f}{st['mean']:>+9.3f}"
               f"{st['t']:>+7.2f}{st['stop_pct']:>7.2f}%{st['bars']:>9.0f}"
-              f"{'  ✓' if ok else '  ✗':>6}")
+              f"{st['timeout']*100:>8.0f}%{'  ✓' if ok else '  ✗':>6}")
 
-    if phase == "is" and control == "none" and not cell:
+    # ★ 零成本是診斷，不是可交易的設定。絕不能讓它觸發「通過→跑樣本外」那條路徑，
+    #   否則會把「如果不用付手續費就會賺」誤讀成「這個設定通過了樣本內」。
+    if COST == 0:
+        print()
+        print(">>> 這是**零成本診斷**，不是可交易設定。上面的 ✓ 不代表通過樣本內，")
+        print(">>> 也**不要**拿它去跑樣本外。它只回答一個問題：")
+        print(">>> 「扣掉手續費之前，這套有沒有毛利？」")
+    elif phase == "is" and control == "none" and not cell:
         good = {c: v for c, v in res.items() if v["pass"]}
         print()
         if not good:
