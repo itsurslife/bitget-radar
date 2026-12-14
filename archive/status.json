@@ -2,265 +2,305 @@
  "files": {
   "BTCUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1724106600000,
    "gaps": 0,
-   "last": 1797234300000,
+   "last": 1797247800000,
    "misaligned": 0,
    "ok": true,
-   "rows": 81254,
-   "written_at": 1797242253662,
+   "rows": 81269,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 15
   },
   "BTCUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1671206400000,
    "gaps": 0,
    "last": 1797091200000,
    "misaligned": 0,
    "ok": true,
    "rows": 1458,
-   "written_at": 1797242253662,
+   "written_at": 1797249981839,
    "修正": 0,
    "新增": 0
   },
   "BTCUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1672084800000,
    "gaps": 0,
-   "last": 1797231600000,
+   "last": 1797242400000,
    "misaligned": 0,
    "ok": true,
-   "rows": 34764,
-   "written_at": 1797242253662,
+   "rows": 34767,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 3
   },
   "BTCUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1787875200000,
    "gaps": 0,
    "last": 1797220800000,
    "misaligned": 0,
    "ok": true,
    "rows": 650,
-   "written_at": 1797242253662,
-   "修正": 0,
-   "新增": 1
+   "written_at": 1797249981839,
+   "修正": 1,
+   "修正明細": [
+    {
+     "close_新": 47321.2,
+     "close_舊": 47497.7,
+     "close_變動%": -0.3716,
+     "ts": 1797220800000
+    }
+   ],
+   "新增": 0
   },
   "CLUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1773645300000,
    "gaps": 0,
-   "last": 1797234300000,
+   "last": 1797247800000,
    "misaligned": 0,
    "ok": true,
-   "rows": 26211,
-   "written_at": 1797242253662,
+   "rows": 26226,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 15
   },
   "CLUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1773590400000,
    "gaps": 0,
    "last": 1797091200000,
    "misaligned": 0,
    "ok": true,
    "rows": 273,
-   "written_at": 1797242253662,
+   "written_at": 1797249981839,
    "修正": 0,
    "新增": 0
   },
   "CLUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1773644400000,
    "gaps": 0,
-   "last": 1797231600000,
+   "last": 1797242400000,
    "misaligned": 0,
    "ok": true,
-   "rows": 6553,
-   "written_at": 1797242253662,
+   "rows": 6556,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 3
   },
   "CLUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1773633600000,
    "gaps": 0,
    "last": 1797220800000,
    "misaligned": 0,
    "ok": true,
    "rows": 1639,
-   "written_at": 1797242253662,
-   "修正": 0,
-   "新增": 1
+   "written_at": 1797249981839,
+   "修正": 1,
+   "修正明細": [
+    {
+     "close_新": 77.105,
+     "close_舊": 77.144,
+     "close_變動%": -0.0506,
+     "ts": 1797220800000
+    }
+   ],
+   "新增": 0
   },
   "ETHUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1724106600000,
    "gaps": 0,
-   "last": 1797234300000,
+   "last": 1797247800000,
    "misaligned": 0,
    "ok": true,
-   "rows": 81254,
-   "written_at": 1797242253662,
+   "rows": 81269,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 15
   },
   "ETHUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1671206400000,
    "gaps": 0,
    "last": 1797091200000,
    "misaligned": 0,
    "ok": true,
    "rows": 1458,
-   "written_at": 1797242253662,
+   "written_at": 1797249981839,
    "修正": 0,
    "新增": 0
   },
   "ETHUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1672084800000,
    "gaps": 0,
-   "last": 1797231600000,
+   "last": 1797242400000,
    "misaligned": 0,
    "ok": true,
-   "rows": 34764,
-   "written_at": 1797242253662,
+   "rows": 34767,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 3
   },
   "ETHUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1787875200000,
    "gaps": 0,
    "last": 1797220800000,
    "misaligned": 0,
    "ok": true,
    "rows": 650,
-   "written_at": 1797242253662,
-   "修正": 0,
-   "新增": 1
+   "written_at": 1797249981839,
+   "修正": 1,
+   "修正明細": [
+    {
+     "close_新": 1485.74,
+     "close_舊": 1485.1,
+     "close_變動%": 0.0431,
+     "ts": 1797220800000
+    }
+   ],
+   "新增": 0
   },
   "MUUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1770814800000,
    "gaps": 0,
-   "last": 1797234300000,
+   "last": 1797247800000,
    "misaligned": 0,
    "ok": true,
-   "rows": 29356,
-   "written_at": 1797242253662,
+   "rows": 29371,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 15
   },
   "MUUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1770739200000,
    "gaps": 0,
    "last": 1797091200000,
    "misaligned": 0,
    "ok": true,
    "rows": 306,
-   "written_at": 1797242253662,
+   "written_at": 1797249981839,
    "修正": 0,
    "新增": 0
   },
   "MUUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1770814800000,
    "gaps": 0,
-   "last": 1797231600000,
+   "last": 1797242400000,
    "misaligned": 0,
    "ok": true,
-   "rows": 7339,
-   "written_at": 1797242253662,
+   "rows": 7342,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 3
   },
   "MUUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1770811200000,
    "gaps": 0,
    "last": 1797220800000,
    "misaligned": 0,
    "ok": true,
    "rows": 1835,
-   "written_at": 1797242253662,
-   "修正": 0,
-   "新增": 1
+   "written_at": 1797249981839,
+   "修正": 1,
+   "修正明細": [
+    {
+     "close_新": 757.01,
+     "close_舊": 757.64,
+     "close_變動%": -0.0832,
+     "ts": 1797220800000
+    }
+   ],
+   "新增": 0
   },
   "NATGASUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1780446600000,
    "gaps": 0,
-   "last": 1797234300000,
+   "last": 1797247800000,
    "misaligned": 0,
    "ok": true,
-   "rows": 18654,
-   "written_at": 1797242253662,
+   "rows": 18669,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 15
   },
   "NATGASUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1774972800000,
    "gaps": 0,
    "last": 1797091200000,
    "misaligned": 0,
    "ok": true,
    "rows": 257,
-   "written_at": 1797242253662,
+   "written_at": 1797249981839,
    "修正": 0,
    "新增": 0
   },
   "NATGASUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1775037600000,
    "gaps": 0,
-   "last": 1797231600000,
+   "last": 1797242400000,
    "misaligned": 0,
    "ok": true,
-   "rows": 6166,
-   "written_at": 1797242253662,
+   "rows": 6169,
+   "written_at": 1797249981839,
    "修正": 0,
-   "新增": 1
+   "新增": 3
   },
   "NATGASUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797242253662,
+   "checked_at": 1797249981839,
    "first": 1775030400000,
    "gaps": 0,
    "last": 1797220800000,
    "misaligned": 0,
    "ok": true,
    "rows": 1542,
-   "written_at": 1797242253662,
-   "修正": 0,
-   "新增": 1
+   "written_at": 1797249981839,
+   "修正": 1,
+   "修正明細": [
+    {
+     "close_新": 3.385,
+     "close_舊": 3.374,
+     "close_變動%": 0.326,
+     "ts": 1797220800000
+    }
+   ],
+   "新增": 0
   }
  },
  "note": "archive/ 是只增不減的歷史聯集。同一時間戳出現不同值時以較晚觀測為準（Bitget 4H 收盤後約 10 分鐘才結算完）。收盤未滿 12 分鐘的 K 不收進來。欄位與滾動檔相同。",
- "updated_at": 1797242253662
+ "updated_at": 1797249981839
 }
