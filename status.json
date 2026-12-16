@@ -119,20 +119,20 @@
   },
   "BTCUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1796896800000,
+   "checked_at": 1797446784852,
+   "first": 1796906700000,
    "gaps": 0,
-   "last": 1797435900000,
+   "last": 1797445800000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "BTCUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1761148800000,
    "gaps": 0,
    "last": 1797350400000,
@@ -141,24 +141,24 @@
    "ok": true,
    "pages": 4,
    "rows": 420,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "BTCUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1795276800000,
+   "checked_at": 1797446784852,
+   "first": 1795284000000,
    "gaps": 0,
-   "last": 1797433200000,
+   "last": 1797440400000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "BTCUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1792252800000,
    "gaps": 0,
    "last": 1797422400000,
@@ -167,24 +167,24 @@
    "ok": true,
    "pages": 1,
    "rows": 360,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "CLUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1796896800000,
+   "checked_at": 1797446784852,
+   "first": 1796906700000,
    "gaps": 0,
-   "last": 1797435900000,
+   "last": 1797445800000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "CLUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1773590400000,
    "gaps": 0,
    "last": 1797350400000,
@@ -193,24 +193,24 @@
    "ok": true,
    "pages": 3,
    "rows": 276,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "CLUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1795276800000,
+   "checked_at": 1797446784852,
+   "first": 1795284000000,
    "gaps": 0,
-   "last": 1797433200000,
+   "last": 1797440400000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "CLUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1792252800000,
    "gaps": 0,
    "last": 1797422400000,
@@ -219,7 +219,7 @@
    "ok": true,
    "pages": 1,
    "rows": 360,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "COINUSDT_1D": {
    "chain_breaks": 0,
@@ -301,20 +301,20 @@
   },
   "ETHUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1796896800000,
+   "checked_at": 1797446784852,
+   "first": 1796906700000,
    "gaps": 0,
-   "last": 1797435900000,
+   "last": 1797445800000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "ETHUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1761148800000,
    "gaps": 0,
    "last": 1797350400000,
@@ -323,24 +323,24 @@
    "ok": true,
    "pages": 4,
    "rows": 420,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "ETHUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1795276800000,
+   "checked_at": 1797446784852,
+   "first": 1795284000000,
    "gaps": 0,
-   "last": 1797433200000,
+   "last": 1797440400000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "ETHUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1792252800000,
    "gaps": 0,
    "last": 1797422400000,
@@ -349,7 +349,7 @@
    "ok": true,
    "pages": 1,
    "rows": 360,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "FILUSDT_1W": {
    "chain_breaks": 0,
@@ -457,20 +457,20 @@
   },
   "MUUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1796896800000,
+   "checked_at": 1797446784852,
+   "first": 1796906700000,
    "gaps": 0,
-   "last": 1797435900000,
+   "last": 1797445800000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "MUUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1770739200000,
    "gaps": 0,
    "last": 1797350400000,
@@ -479,24 +479,24 @@
    "ok": true,
    "pages": 3,
    "rows": 309,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "MUUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1795276800000,
+   "checked_at": 1797446784852,
+   "first": 1795284000000,
    "gaps": 0,
-   "last": 1797433200000,
+   "last": 1797440400000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "MUUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1792252800000,
    "gaps": 0,
    "last": 1797422400000,
@@ -505,24 +505,24 @@
    "ok": true,
    "pages": 1,
    "rows": 360,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "NATGASUSDT_15m": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1796896800000,
+   "checked_at": 1797446784852,
+   "first": 1796906700000,
    "gaps": 0,
-   "last": 1797435900000,
+   "last": 1797445800000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "NATGASUSDT_1D": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1774972800000,
    "gaps": 0,
    "last": 1797350400000,
@@ -531,24 +531,24 @@
    "ok": true,
    "pages": 2,
    "rows": 260,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "NATGASUSDT_1H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
-   "first": 1795276800000,
+   "checked_at": 1797446784852,
+   "first": 1795284000000,
    "gaps": 0,
-   "last": 1797433200000,
+   "last": 1797440400000,
    "limit_used": 200,
    "misaligned": 0,
    "ok": true,
    "pages": 3,
    "rows": 600,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "NATGASUSDT_4H": {
    "chain_breaks": 0,
-   "checked_at": 1797437158267,
+   "checked_at": 1797446784852,
    "first": 1792252800000,
    "gaps": 0,
    "last": 1797422400000,
@@ -557,7 +557,7 @@
    "ok": true,
    "pages": 1,
    "rows": 360,
-   "written_at": 1797437158267
+   "written_at": 1797446784852
   },
   "NEARUSDT_1D": {
    "chain_breaks": 0,
@@ -834,5 +834,5 @@
   }
  },
  "note": "ts = 開盤時間（毫秒，UTC）。只含已收盤 K。欄位 ts,open,high,low,close,volume(base)。日線/週線以 UTC+8 00:00 為界。",
- "updated_at": 1797437187617
+ "updated_at": 1797446784852
 }
