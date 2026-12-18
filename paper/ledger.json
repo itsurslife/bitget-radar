@@ -6253,8 +6253,8 @@
   "e": 3.358,
   "s": 3.412,
   "g": 3.3094,
-  "out": "—",
-  "R": null,
+  "out": "觸及止盈",
+  "R": 0.768,
   "dup": false
  },
  {
@@ -6268,8 +6268,53 @@
   "e": 1314.38,
   "s": 1422.37,
   "g": 1217.189,
+  "out": "停損",
+  "R": -1.0,
+  "dup": false
+ },
+ {
+  "key": "alert:SOLUSDT.P:1797519622069:92314caf",
+  "t": "2026-12-17 23:00",
+  "sig": "2026-12-17T14:45:00Z",
+  "sym": "SOLUSDT",
+  "tf": "15m",
+  "dir": "做多",
+  "strategy": "validated-trend-zone-structure",
+  "e": 57.771,
+  "s": 56.723,
+  "g": null,
   "out": "—",
   "R": null,
+  "dup": false
+ },
+ {
+  "key": "alert:MUUSDT.P:1797526820058:5ef02171",
+  "t": "2026-12-18 01:00",
+  "sig": "2026-12-17T16:00:00Z",
+  "sym": "MUUSDT",
+  "tf": "1H",
+  "dir": "做多",
+  "strategy": "revised-choch-bos-fvg-ob",
+  "e": 839.77,
+  "s": 817.22,
+  "g": null,
+  "out": "觸及止盈",
+  "R": 0.819,
+  "dup": false
+ },
+ {
+  "key": "alert:MUUSDT.P:1797537616161:8cf4578e",
+  "t": "2026-12-18 04:00",
+  "sig": "2026-12-17T19:00:00Z",
+  "sym": "MUUSDT",
+  "tf": "1H",
+  "dir": "做多",
+  "strategy": "revised-choch-bos-fvg-ob",
+  "e": 846.93,
+  "s": 817.22,
+  "g": null,
+  "out": "停損",
+  "R": -1.0,
   "dup": false
  }
 ]
