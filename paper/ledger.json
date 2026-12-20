@@ -6373,8 +6373,8 @@
   "e": 3.137,
   "s": 3.176,
   "g": 3.1019,
-  "out": "—",
-  "R": null,
+  "out": "時間出場",
+  "R": 0.216,
   "dup": false
  },
  {
@@ -6418,8 +6418,8 @@
   "e": 805.74,
   "s": 819.81,
   "g": null,
-  "out": "—",
-  "R": null,
+  "out": "時間出場",
+  "R": -0.047,
   "dup": false
  },
  {
@@ -6433,8 +6433,8 @@
   "e": 807.32,
   "s": 819.81,
   "g": null,
-  "out": "—",
-  "R": null,
+  "out": "時間出場",
+  "R": 0.008,
   "dup": false
  },
  {
@@ -6510,6 +6510,51 @@
   "g": 1573.225,
   "out": "觸及止盈",
   "R": 0.802,
+  "dup": false
+ },
+ {
+  "key": "alert:SOLUSDT.P:1797723005251:39b184bc",
+  "t": "2026-12-20 07:30",
+  "sig": "2026-12-19T23:15:00Z",
+  "sym": "SOLUSDT",
+  "tf": "15m",
+  "dir": "做空",
+  "strategy": "revised-choch-bos-fvg-ob",
+  "e": 60.31,
+  "s": 60.653,
+  "g": null,
+  "out": "—",
+  "R": null,
+  "dup": false
+ },
+ {
+  "key": "alert:SOLUSDT.P:1797723902080:63143ef4",
+  "t": "2026-12-20 07:45",
+  "sig": "2026-12-19T23:30:00Z",
+  "sym": "SOLUSDT",
+  "tf": "15m",
+  "dir": "做空",
+  "strategy": "revised-choch-bos-fvg-ob",
+  "e": 60.431,
+  "s": 60.653,
+  "g": null,
+  "out": "—",
+  "R": null,
+  "dup": false
+ },
+ {
+  "key": "alert:SOLUSDT.P:1797724808499:78cae5a8",
+  "t": "2026-12-20 08:00",
+  "sig": "2026-12-19T23:45:00Z",
+  "sym": "SOLUSDT",
+  "tf": "15m",
+  "dir": "做空",
+  "strategy": "revised-choch-bos-fvg-ob",
+  "e": 60.271,
+  "s": 60.653,
+  "g": null,
+  "out": "—",
+  "R": null,
   "dup": false
  }
 ]
